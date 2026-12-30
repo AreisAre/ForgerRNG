@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>forger RNG 공식 홈페이지</title>
+<meta name="description" content="모루를 한 번 내려치면, 대검 한 자루. 1/2짜리 철검부터 1/170억의 검까지 120자루를 뽑고 전시하며 대장간을 키우는 1인칭 복셀 게임. Windows용 무료 다운로드.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; img-src 'self' data: https://raw.githubusercontent.com; connect-src 'self' https://raw.githubusercontent.com https://api.github.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://areisare.github.io/ForgerRNG/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="forger RNG">
+<meta property="og:title" content="forger RNG: 모루를 한 번 내려치면, 대검 한 자루">
+<meta property="og:description" content="대검 120자루를 뽑고 전시하며 대장간을 키우는 1인칭 복셀 게임. 회원가입 없이 바로 받을 수 있습니다.">
+<meta property="og:url" content="https://areisare.github.io/ForgerRNG/">
+<meta property="og:image" content="https://areisare.github.io/ForgerRNG/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" href="fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <a class="mark" href="#home" aria-label="forger RNG 처음으로">forger<b>RNG</b></a>
+  <nav aria-label="주요 메뉴"><a href="#game">게임 소개</a><a href="#anvil">모루 쳐 보기</a><a href="#news">소식</a><a href="#install">설치 방법</a></nav>
+  <a class="btn small" href="https://github.com/AreisAre/ForgerRNG/releases/latest/download/GreatswordRNG_Launcher_Setup.exe" data-dl>런처 다운로드</a>
+</header>
+<p class="band" id="band" role="status" hidden></p>
+
+<main id="main">
+<section class="hero" id="home">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="pitch">
+      <h1 class="logo">forger<b>RNG</b></h1>
+      <p class="tag">모루를 한 번 내려치면, 대검 한 자루.</p>
+      <p class="lead">1/2짜리 철검부터 1/170억의 검까지, 대검 120자루를 뽑아 전시하고 그 수익으로 대장간을 키우는 1인칭 복셀 게임입니다.</p>
+      <a class="btn big" href="https://github.com/AreisAre/ForgerRNG/releases/latest/download/GreatswordRNG_Launcher_Setup.exe" data-dl><span>Windows 런처 다운로드</span><small id="dl-info">설치 파일 102MB</small></a>
+      <p class="fine">무료이고 회원가입이 없습니다. Windows 10·11 64비트에서 실행됩니다.</p>
+      <p class="fine" id="ver-line" hidden></p>
+    </div>
+    <figure class="reel" id="reel">
+      <i class="chain l" aria-hidden="true"></i><i class="chain r" aria-hidden="true"></i>
+      <div class="screen">
+        <video id="video" aria-label="forger RNG 플레이 영상" src="video/play.mp4" poster="img/poster.jpg" preload="none" playsinline width="1280" height="720"></video>
+        <button id="play" class="play" type="button"><span aria-hidden="true"></span>플레이 영상 보기</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="day" id="game">
+  <div class="in">
+    <h2>대장간은 이렇게 돌아갑니다</h2>
+    <div class="tour" id="tour">
+      <ol class="stops" role="tablist" aria-label="게임의 흐름">
+        <li><button role="tab" id="s0" aria-controls="view" aria-selected="true" data-img="img/forge.webp"><b>내려친다</b><span>배율 고리가 멈추면 힘을 모아 내려칩니다. 귀한 검일수록 나타나는 장면이 길고 화려합니다.</span></button></li>
+        <li><button role="tab" id="s1" aria-controls="view" aria-selected="false" data-img="img/hall.webp"><b>전시한다</b><span>만든 검을 전시장에 세워 두면 2초마다 골드가 들어옵니다.</span></button></li>
+        <li><button role="tab" id="s2" aria-controls="view" aria-selected="false" data-img="img/mine.webp"><b>캐서 강화한다</b><span>광석을 캐 망치와 모루를 강화합니다. 강화할수록 광산의 광맥도 바뀝니다.</span></button></li>
+        <li><button role="tab" id="s3" aria-controls="view" aria-selected="false" data-img="img/hunt.webp"><b>던진다</b><span>토벌장에서 검을 포탈 너머로 던집니다. 멀리 갈수록 행운력이 곱해지고, 끝에서 보물 상자를 엽니다.</span></button></li>
+        <li><button role="tab" id="s4" aria-controls="view" aria-selected="false" data-img="img/press.webp"><b>환생한다</b><span>대검 도감을 완성하면 방패의 시대가 열립니다. 프레스기로 방패 120종을 새로 압축합니다.</span></button></li>
+        <li><button role="tab" id="s5" aria-controls="view" aria-selected="false" data-img="img/inn.webp"><b>여관을 연다</b><span>방패의 시대에는 여관도 돌봅니다. 주문받은 술과 요리를 직접 만들고 단골과 친해집니다.</span></button></li>
+      </ol>
+      <div class="view" id="view" role="tabpanel" aria-labelledby="s0"><img id="shot" src="img/forge.webp" alt="모루 위에서 망치를 들어 올린 화면" width="1600" height="900" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<section class="anvil" id="anvil">
+  <canvas class="embers" id="sparks" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="ask">
+      <h2>한 번 내려쳐 보세요</h2>
+      <p>모루를 누르면 대검 한 자루가 나옵니다. 게임과 같은 확률표를 행운력 100으로 굴립니다.</p>
+      <div class="got" id="got" aria-live="polite">
+        <p class="none">아직 만든 검이 없습니다.</p>
+      </div>
+      <p class="tally" id="tally" hidden></p>
+    </div>
+    <button class="hit" id="hit" type="button" aria-label="모루 내려치기"><img class="ham" id="ham" src="img/hammer.webp" alt="" width="420" height="420"><span class="cue" id="cue">여기를 내려치세요</span></button>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="in two">
+    <div>
+      <h2>공지</h2>
+      <div id="notices"><p class="none">공지를 불러오는 중입니다.</p></div>
+    </div>
+    <div>
+      <h2>업데이트 기록</h2>
+      <p class="soon" id="soon" hidden></p>
+      <div id="history"><p class="none">업데이트 기록을 불러오는 중입니다.</p></div>
+      <button class="btn line" id="more" type="button" hidden>이전 업데이트 더 보기</button>
+    </div>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="in two">
+    <div>
+      <h2>설치 방법</h2>
+      <ol class="steps">
+        <li><b>런처 설치 파일을 받습니다</b><span>로그인이나 회원가입 없이 바로 받아집니다.</span></li>
+        <li><b>설치하고 런처를 켭니다</b><span>이 PC의 내 계정에만 설치되고, 관리자 권한은 필요 없습니다.</span></li>
+        <li><b>런처에서 [게임 설치]를 누릅니다</b><span id="size-line">가장 새 버전을 받아 설치합니다. 다음부터는 런처가 알아서 업데이트하고, 세이브는 그대로 이어집니다.</span></li>
+      </ol>
+      <a class="btn big" href="https://github.com/AreisAre/ForgerRNG/releases/latest/download/GreatswordRNG_Launcher_Setup.exe" data-dl><span>Windows 런처 다운로드</span><small>GreatswordRNG_Launcher_Setup.exe</small></a>
+    </div>
+    <div class="safe">
+      <h3>파란 경고 창이 뜨면</h3>
+      <p>런처에는 아직 유료 코드 서명 인증서가 없습니다. 그래서 처음 실행할 때 "Windows의 PC 보호" 창이 뜰 수 있습니다. 이 홈페이지에서 받은 파일이 맞다면 [추가 정보]를 누르고 [실행]을 누르면 됩니다.</p>
+      <h3>받은 파일이 원본인지 확인하기</h3>
+      <p>PowerShell에 아래 명령을 넣어 나온 값이 같으면 원본입니다. 대문자와 소문자는 달라도 괜찮습니다.</p>
+      <pre><code>Get-FileHash "$HOME\Downloads\GreatswordRNG_Launcher_Setup.exe"</code></pre>
+      <p class="hash" id="hash">cad055066387cb1090261c02e1897160211df0110dea4c58543e248ccf8f3b26</p>
+      <button class="btn line" id="copy" type="button">값 복사하기</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in"><p class="mark">forger<b>RNG</b></p><p>글꼴: Galmuri11, Pretendard (SIL Open Font License)</p><p id="fresh"></p></div>
+</footer>
+<script src="js/config.js" defer></script>
+<script src="js/feed.js" defer></script>
+<script src="js/swords.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
